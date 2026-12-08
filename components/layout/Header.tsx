@@ -58,7 +58,7 @@ export function Header() {
           </ul>
 
           <Link
-            href={homeHref(pathname, "#contact")}
+            href="/contact"
             className="hidden cursor-pointer border border-line-strong px-4 py-[9px] font-mono text-[12px] tracking-[0.04em] text-ink uppercase transition-[background,border-color] duration-[250ms] hover:border-accent hover:bg-accent-soft md:inline-block"
           >
             Start a project
@@ -130,6 +130,13 @@ export function Header() {
             {link.label}
           </Link>
         ))}
+        <Link
+          href="/contact"
+          onClick={closeMenu}
+          className="mt-10 inline-flex w-fit items-center gap-2 border border-accent bg-accent px-6 py-3.5 font-mono text-[12px] tracking-[0.08em] text-bg uppercase"
+        >
+          Start a project →
+        </Link>
       </div>
     </>
   );
