@@ -1,4 +1,4 @@
-import type { WorkVisualElement } from "./data";
+import { frames } from "./data";
 
 export type CaseStudyStep = {
   title: string;
@@ -12,7 +12,6 @@ export type CaseStudyMetric = {
 
 export type Project = {
   slug: string;
-  frame: string;
   year: string;
   title: string;
   role: string;
@@ -22,8 +21,9 @@ export type Project = {
   excerpt: string;
   tags: string[];
   accent: boolean;
-  fileLabel: string;
-  visual: WorkVisualElement[];
+  /** Cover image in /public, generated in Figma to match the site palette. */
+  cover: string;
+  coverAlt: string;
   problem: string;
   goals: string[];
   process: CaseStudyStep[];
@@ -35,7 +35,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "verse-design-system",
-    frame: "FRAME 01",
     year: "2025",
     title: "Verse Design System",
     role: "Lead Product Designer",
@@ -46,29 +45,9 @@ export const projects: Project[] = [
       "Unified forty-plus product surfaces under one token-based system — reducing design-to-dev handoff time by 60% and giving three squads a shared visual language.",
     tags: ["Design Systems", "Tokens", "Figma"],
     accent: true,
-    fileLabel: "Work_01.fig",
-    visual: [
-      { type: "h-line", top: "35%" },
-      { type: "v-line", left: "62%" },
-      {
-        type: "swatch",
-        top: "14%",
-        left: "8%",
-        width: "44%",
-        height: "36%",
-        variant: "accent",
-      },
-      {
-        type: "swatch",
-        top: "56%",
-        left: "8%",
-        width: "74%",
-        height: "14%",
-        variant: "surface",
-      },
-      { type: "measure", top: "10px", left: "8%", label: "W: 320" },
-      { type: "measure", bottom: "14px", right: "12px", label: "GRID: 12COL" },
-    ],
+    cover: "/work/verse-design-system.png",
+    coverAlt:
+      "Verse design system documentation showing buttons, inputs, color tokens and a type scale on a dark interface",
     problem:
       "Verse had grown from one product to four in eighteen months. Each squad had shipped fast by copying whatever pattern was closest at hand, and by the time I joined, there were six different button components, three spacing scales, and no shared source of truth. Engineers were rebuilding the same dropdown from scratch in every codebase.",
     goals: [
@@ -105,7 +84,6 @@ export const projects: Project[] = [
   },
   {
     slug: "loop-health-care-navigator",
-    frame: "FRAME 02",
     year: "2024",
     title: "Loop Health — Care Navigator",
     role: "Senior Product Designer",
@@ -116,29 +94,9 @@ export const projects: Project[] = [
       "Redesigned the patient intake flow for a telehealth platform, cutting drop-off during triage by a third through clearer state design and progressive disclosure.",
     tags: ["Product Design", "Healthcare", "Research"],
     accent: false,
-    fileLabel: "Work_02.fig",
-    visual: [
-      { type: "h-line", top: "60%" },
-      { type: "v-line", left: "30%" },
-      {
-        type: "swatch",
-        top: "10%",
-        left: "34%",
-        width: "52%",
-        height: "20%",
-        variant: "blue",
-      },
-      {
-        type: "swatch",
-        top: "38%",
-        left: "34%",
-        width: "52%",
-        height: "44%",
-        variant: "surface",
-      },
-      { type: "measure", top: "10px", right: "10px", label: "H: 480" },
-      { type: "measure", bottom: "14px", left: "8%", label: "SPACING: 8PX" },
-    ],
+    cover: "/work/loop-health-care-navigator.png",
+    coverAlt:
+      "Loop Health intake flow on phone and tablet screens, with a symptom questionnaire and a doctor match",
     problem:
       "A third of patients starting the intake flow abandoned it before reaching a doctor. Support tickets pointed at one screen in particular: a single long form asking for symptoms, history, and insurance details all at once, with no sense of how much was left.",
     goals: [
@@ -175,7 +133,6 @@ export const projects: Project[] = [
   },
   {
     slug: "fieldnote-mobile",
-    frame: "FRAME 03",
     year: "2023",
     title: "Fieldnote Mobile",
     role: "Product Designer (0→1)",
@@ -186,28 +143,9 @@ export const projects: Project[] = [
       "Took a field-research note-taking app from concept to launch in fourteen weeks — including offline-first architecture decisions made alongside engineering.",
     tags: ["0 → 1", "Mobile", "Offline-first"],
     accent: true,
-    fileLabel: "Work_03.fig",
-    visual: [
-      { type: "h-line", top: "22%" },
-      { type: "h-line", top: "78%" },
-      {
-        type: "swatch",
-        top: "26%",
-        left: "10%",
-        width: "30%",
-        height: "48%",
-        variant: "surface",
-      },
-      {
-        type: "swatch",
-        top: "26%",
-        left: "46%",
-        width: "44%",
-        height: "48%",
-        variant: "accent",
-      },
-      { type: "measure", top: "6%", left: "10%", label: "MOBILE FIRST" },
-    ],
+    cover: "/work/fieldnote-mobile.png",
+    coverAlt:
+      "Fieldnote mobile screens showing a notes list, a quick-capture screen and a saved field note",
     problem:
       "Field researchers were taking notes in whatever app happened to work without signal — usually the native Notes app — then manually reorganizing everything once they were back online. Nothing on the market was built around the assumption that connectivity was the exception, not the rule.",
     goals: [
@@ -244,7 +182,6 @@ export const projects: Project[] = [
   },
   {
     slug: "grainline-type-studio",
-    frame: "FRAME 04",
     year: "2022",
     title: "Grainline Type Studio",
     role: "Brand & Web Designer",
@@ -255,28 +192,9 @@ export const projects: Project[] = [
       "Brand identity and marketing site for an independent type foundry, built around a variable-font showcase and an unusually opinionated grid.",
     tags: ["Branding", "Web Design"],
     accent: false,
-    fileLabel: "Work_04.fig",
-    visual: [
-      { type: "v-line", left: "50%" },
-      {
-        type: "swatch",
-        top: "16%",
-        left: "14%",
-        width: "30%",
-        height: "30%",
-        variant: "surface",
-        rounded: true,
-      },
-      {
-        type: "swatch",
-        top: "50%",
-        left: "56%",
-        width: "32%",
-        height: "32%",
-        variant: "blue",
-      },
-      { type: "measure", bottom: "10px", left: "10px", label: "TYPE SCALE 1.25" },
-    ],
+    cover: "/work/grainline-type-studio.png",
+    coverAlt:
+      "Grainline Type Studio website on a laptop and monitor, with a large serif specimen and glyph grid",
     problem:
       "Grainline had a strong catalog of variable fonts but a site that undersold them — static screenshots instead of live type, and a generic template grid that didn't reflect the craft of the product itself.",
     goals: [
@@ -315,4 +233,10 @@ export const projects: Project[] = [
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
+}
+
+/** Projects sit inside the Work frame, so they're numbered as sub-frames: 03.1, 03.2… */
+export function projectFrame(slug: string): string {
+  const index = projects.findIndex((p) => p.slug === slug);
+  return `${frames.work.num}.${index + 1}`;
 }
