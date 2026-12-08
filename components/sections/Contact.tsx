@@ -37,17 +37,24 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-[2] border-b-0 px-0 pt-[90px] pb-[100px] md:pt-[140px]"
+      className="section-frame section-frame--last"
     >
       <Wrap className="flex flex-col items-center text-center">
-        <Eyebrow>Frame 05 / Contact</Eyebrow>
+        <Eyebrow frame="contact" />
         <Reveal>
-          <h2 className="mb-[50px] max-w-[900px] font-display text-[clamp(38px,7vw,86px)] leading-[1.05] font-normal text-ink">
+          <h2 className="mb-12 max-w-[900px] font-display text-[clamp(38px,7vw,86px)] leading-[1.05] font-normal text-ink">
             Let&apos;s build something{" "}
             <em className="text-accent italic">worth documenting.</em>
           </h2>
         </Reveal>
-        <Reveal>
+        <Reveal className="flex flex-col items-center gap-8">
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-2 border border-accent bg-accent px-7 py-4 font-mono text-[13px] tracking-[0.08em] text-bg uppercase transition-[background,color] duration-[250ms] hover:bg-transparent hover:text-accent"
+          >
+            Start a project
+            <span className="transition-transform duration-[250ms] group-hover:translate-x-1">→</span>
+          </Link>
           <a
             href="mailto:hello@iriscalder.design"
             className="cursor-pointer border-b border-line-strong pb-2.5 font-mono text-[clamp(16px,2.4vw,22px)] text-ink transition-[color,border-color] duration-[250ms] hover:border-accent hover:text-accent"
@@ -55,7 +62,7 @@ export function Contact() {
             hello@iriscalder.design
           </a>
         </Reveal>
-        <Reveal className="mt-[60px] flex gap-7">
+        <Reveal className="mt-12 flex gap-6">
           {socials.map(({ href, label, icon: Icon }) => (
             <Link
               key={label}

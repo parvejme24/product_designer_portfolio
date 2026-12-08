@@ -27,14 +27,14 @@ export function Process() {
   return (
     <section id="process" ref={sectionRef} className="section-frame">
       <Wrap>
-        <Eyebrow>Frame 04 / How I work</Eyebrow>
-        <Reveal>
-          <h2 className="mb-[70px] max-w-[720px] font-display text-[clamp(30px,4.5vw,48px)] leading-normal font-normal text-ink">
+        <Eyebrow frame="process" />
+        <Reveal className="section-head">
+          <h2 className="max-w-[720px] font-display text-[clamp(30px,4.5vw,48px)] leading-normal font-normal text-ink">
             A repeatable process for products that need to scale.
           </h2>
         </Reveal>
 
-        <div className="relative grid grid-cols-1 gap-[50px] max-lg:[&_.process-line]:hidden md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+        <div className="relative grid grid-cols-1 gap-12 max-lg:[&_.process-line]:hidden md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           <div className="process-line absolute top-[26px] right-0 left-0 hidden h-px lg:block">
             <svg className="h-px w-full overflow-visible" preserveAspectRatio="none">
               <motion.line
@@ -60,7 +60,7 @@ export function Process() {
 
           {processSteps.map((step) => (
             <Reveal key={step.num} className="pr-0 lg:pr-[30px]">
-              <div className="relative z-[2] mb-[26px] flex h-[52px] w-[52px] items-center justify-center rounded-full border border-line-strong bg-bg font-mono text-[13px] text-accent">
+              <div className="relative z-[2] mb-6 flex h-[52px] w-[52px] items-center justify-center rounded-full border border-line-strong bg-bg font-mono text-[13px] text-accent">
                 {step.num}
               </div>
               <h4 className="mb-3 font-display text-[21px] font-medium text-ink">

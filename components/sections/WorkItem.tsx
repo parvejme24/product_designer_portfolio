@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
-import type { Project } from "@/lib/projects";
-import { WorkVisual } from "./WorkVisual";
+import { projectFrame, type Project } from "@/lib/projects";
+import { WorkCover } from "./WorkCover";
 
 type WorkItemProps = {
   item: Project;
@@ -10,25 +10,30 @@ type WorkItemProps = {
 
 export function WorkItem({ item, index }: WorkItemProps) {
   const isEven = index % 2 === 1;
+  const frame = projectFrame(item.slug);
 
   return (
     <Reveal
-      className={`grid items-center gap-[30px] border-t border-line py-[60px] max-md:[direction:ltr] md:grid-cols-[1fr_1.15fr] md:gap-[60px] ${
+      className={`grid items-center gap-8 border-t border-line py-12 max-md:[direction:ltr] md:grid-cols-[1fr_1.15fr] md:gap-16 md:py-16 ${
         isEven ? "md:[direction:rtl]" : ""
       }`}
     >
-      <div className={isEven ? "md:[direction:ltr]" : ""}>
-        <WorkVisual fileLabel={item.fileLabel} elements={item.visual} />
-      </div>
+      <Link
+        href={`/work/${item.slug}`}
+        aria-label={`View ${item.title} case study`}
+        className={`group block ${isEven ? "md:[direction:ltr]" : ""}`}
+      >
+        <WorkCover src={item.cover} alt={item.coverAlt} label={`Frame ${frame}`} />
+      </Link>
       <div className={isEven ? "md:[direction:ltr]" : ""}>
         <span className="mb-4 block font-mono text-[13px] text-ink-faint">
-          {item.frame} · {item.year}
+          Frame {frame} · {item.year}
         </span>
         <h3 className="mb-4 font-display text-[clamp(26px,3.4vw,38px)] font-normal text-ink">
           {item.title}
         </h3>
-        <p className="mb-[22px] max-w-[440px] leading-[1.5] text-ink-dim">{item.excerpt}</p>
-        <div className="mb-6 flex flex-wrap gap-[10px]">
+        <p className="mb-6 max-w-[440px] leading-[1.5] text-ink-dim">{item.excerpt}</p>
+        <div className="mb-8 flex flex-wrap gap-2.5">
           {item.tags.map((tag) => (
             <span
               key={tag}

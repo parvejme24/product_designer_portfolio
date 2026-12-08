@@ -1,23 +1,21 @@
-export type WorkVisualElement =
-  | { type: "h-line"; top: string }
-  | { type: "v-line"; left: string }
-  | {
-      type: "swatch";
-      top: string;
-      left: string;
-      width: string;
-      height: string;
-      variant: "accent" | "blue" | "surface";
-      rounded?: boolean;
-    }
-  | {
-      type: "measure";
-      top?: string;
-      bottom?: string;
-      left?: string;
-      right?: string;
-      label: string;
-    };
+/**
+ * Single source of truth for "Frame NN / Name" labels, so numbering stays
+ * consistent everywhere (eyebrows, hero readout, case-study sub-frames).
+ */
+export const frames = {
+  hero: { num: "01", name: "Hero" },
+  about: { num: "02", name: "About" },
+  work: { num: "03", name: "Selected work" },
+  process: { num: "04", name: "How I work" },
+  contact: { num: "05", name: "Contact" },
+} as const;
+
+export type FrameKey = keyof typeof frames;
+
+export function frameLabel(key: FrameKey): string {
+  const { num, name } = frames[key];
+  return `Frame ${num} / ${name}`;
+}
 
 export const navLinks = [
   { href: "#work", label: "Work" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -11,12 +12,13 @@ import {
   useTransform,
 } from "framer-motion";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { CountUp } from "@/components/ui/CountUp";
 import { Inspector } from "@/components/ui/Inspector";
 import { Reveal } from "@/components/ui/Reveal";
 import { Wrap } from "@/components/layout/Wrap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { homeHref } from "@/lib/navigation";
-import { getProject, type Project } from "@/lib/projects";
+import { getProject, projectFrame, type Project } from "@/lib/projects";
 
 const ease = [0.16, 0.84, 0.44, 1] as const;
 
@@ -42,7 +44,7 @@ function CaseStudyHero({ project }: { project: Project }) {
   const words = project.title.split(" ");
 
   return (
-    <section className="border-b border-line pt-[110px] pb-16 md:pt-[150px] md:pb-24">
+    <section className="section-frame section-frame--hero">
       <Wrap>
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, x: -12 }}
@@ -70,13 +72,16 @@ function CaseStudyHero({ project }: { project: Project }) {
           transition={{ duration: 0.6, delay: 0.1, ease }}
         >
           <Eyebrow>
-            {project.frame} / {project.year}
+            Frame {projectFrame(project.slug)} / {project.year}
           </Eyebrow>
         </motion.div>
 
-        <h1 className="mb-8 max-w-[900px] overflow-hidden font-display text-[clamp(36px,7vw,84px)] leading-[1.02] font-normal text-ink">
+        <h1 className="mb-8 max-w-[900px] font-display text-[clamp(36px,7vw,84px)] leading-[1.05] font-normal text-ink">
           {words.map((word, i) => (
-            <span key={`${word}-${i}`} className="mr-[0.25em] inline-block overflow-hidden">
+            <span
+              key={`${word}-${i}`}
+              className="mr-[0.25em] -mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-top"
+            >
               {reduceMotion ? (
                 <span>{word}</span>
               ) : (
@@ -94,7 +99,7 @@ function CaseStudyHero({ project }: { project: Project }) {
         </h1>
 
         <motion.p
-          className="mb-14 max-w-[620px] text-lg leading-[1.5] text-ink-dim"
+          className="mb-12 max-w-[620px] text-lg md:mb-16 leading-[1.5] text-ink-dim"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35, ease }}
@@ -138,16 +143,14 @@ function CaseStudyHero({ project }: { project: Project }) {
 function CaseStudyCover({ project }: { project: Project }) {
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(frameRef, { once: true, amount: 0.25 });
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const springX = useSpring(mouseX, { stiffness: 120, damping: 20 });
   const springY = useSpring(mouseY, { stiffness: 120, damping: 20 });
-
-  const swatch1X = useTransform(springX, [-0.5, 0.5], [-14, 14]);
-  const swatch1Y = useTransform(springY, [-0.5, 0.5], [-10, 10]);
-  const swatch2X = useTransform(springX, [-0.5, 0.5], [10, -10]);
-  const swatch2Y = useTransform(springY, [-0.5, 0.5], [8, -8]);
-  const labelX = useTransform(springX, [-0.5, 0.5], [-6, 6]);
+  const imageX = useTransform(springX, [-0.5, 0.5], [-12, 12]);
+  const imageY = useTransform(springY, [-0.5, 0.5], [-8, 8]);
 
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduceMotion || !ref.current) return;
@@ -162,80 +165,34 @@ function CaseStudyCover({ project }: { project: Project }) {
   };
 
   return (
-    <section className="border-b border-line py-16 md:py-20">
+    <section className="section-frame section-frame--compact">
       <Wrap>
-        <Inspector label="Cover.fig" className="relative aspect-[16/8] p-5">
+        <Inspector
+          ref={frameRef}
+          label={`Frame ${projectFrame(project.slug)} — Cover`}
+          className="relative aspect-[3/2] p-[18px] md:aspect-[16/9]"
+        >
           <motion.div
             ref={ref}
-            className="work-canvas relative h-full cursor-crosshair overflow-hidden border border-line"
+            className="work-canvas relative h-full overflow-hidden border border-line"
             initial={reduceMotion ? false : { clipPath: "inset(0 100% 0 0)" }}
-            whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-            viewport={{ once: true, amount: 0.35 }}
+            animate={inView || reduceMotion ? { clipPath: "inset(0 0% 0 0)" } : undefined}
             transition={{ duration: 0.95, ease }}
             onMouseMove={onMouseMove}
             onMouseLeave={onMouseLeave}
           >
             <motion.div
-              className="absolute right-0 left-0 h-px origin-left bg-line-strong"
-              style={{ top: "40%" }}
-              initial={reduceMotion ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.3, ease }}
-            />
-            <motion.div
-              className="absolute top-0 bottom-0 w-px origin-top bg-line-strong"
-              style={{ left: "50%" }}
-              initial={reduceMotion ? false : { scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.45, ease }}
-            />
-            <motion.div
-              className={`absolute rounded-sm border ${
-                project.accent
-                  ? "border-accent bg-accent-soft"
-                  : "border-blue bg-blue-soft"
-              }`}
-              style={{
-                top: "18%",
-                left: "8%",
-                width: "36%",
-                height: "44%",
-                x: swatch1X,
-                y: swatch1Y,
-              }}
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.5, ease }}
-              whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-            />
-            <motion.div
-              className="absolute rounded-sm border border-line-strong bg-surface-2"
-              style={{
-                top: "18%",
-                left: "50%",
-                width: "42%",
-                height: "64%",
-                x: swatch2X,
-                y: swatch2Y,
-              }}
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.62, ease }}
-              whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-            />
-            <motion.div
-              className="absolute top-3 left-[8%] border border-blue-soft bg-bg px-1.5 font-mono text-[10px] text-blue"
-              style={{ x: labelX }}
-              initial={reduceMotion ? false : { opacity: 0, y: -8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.75, ease }}
+              className="absolute -inset-4"
+              style={{ x: imageX, y: imageY }}
             >
-              {project.title}
+              <Image
+                src={project.cover}
+                alt={project.coverAlt}
+                fill
+                priority
+                sizes="(min-width: 1240px) 1160px, 100vw"
+                className="object-cover"
+              />
             </motion.div>
           </motion.div>
         </Inspector>
@@ -250,12 +207,12 @@ function ProcessSection({ project }: { project: Project }) {
   const isInView = useInView(sectionRef, { once: true, amount: 0.25 });
 
   return (
-    <section ref={sectionRef} className="border-b border-line py-20 md:py-28">
+    <section ref={sectionRef} className="section-frame">
       <Wrap>
         <Eyebrow>Process</Eyebrow>
         <Reveal
           as="h2"
-          className="mb-14 max-w-[640px] font-display text-[clamp(28px,4vw,42px)] font-normal text-ink"
+          className="section-head max-w-[640px] font-display text-[clamp(28px,4vw,42px)] font-normal text-ink"
         >
           How it came together.
         </Reveal>
@@ -344,15 +301,11 @@ function MetricCard({
       className="group"
     >
       <Inspector className="cursor-default p-6 transition-colors duration-[250ms] group-hover:border-accent/50">
-        <motion.div
-          className="mb-2 font-display text-[42px] text-accent"
-          initial={reduceMotion ? false : { scale: 0.85, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.15 + index * 0.12, ease }}
-        >
-          {num}
-        </motion.div>
+        <CountUp
+          value={num}
+          delay={0.2 + index * 0.12}
+          className="mb-2 block font-display text-[42px] text-accent"
+        />
         <div className="font-mono text-[11px] text-ink-faint uppercase transition-colors duration-[250ms] group-hover:text-ink-dim">
           {label}
         </div>
@@ -370,8 +323,8 @@ export function CaseStudy({ project }: CaseStudyProps) {
       <CaseStudyHero project={project} />
       <CaseStudyCover project={project} />
 
-      <section className="border-b border-line py-20 md:py-28">
-        <Wrap className="grid grid-cols-1 gap-14 md:grid-cols-[1.1fr_0.9fr]">
+      <section className="section-frame">
+        <Wrap className="grid grid-cols-1 gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
           <div>
             <Eyebrow>The problem</Eyebrow>
             <Reveal as="p" className="max-w-[560px] text-[17px] leading-relaxed text-ink-dim">
@@ -407,10 +360,10 @@ export function CaseStudy({ project }: CaseStudyProps) {
 
       <ProcessSection project={project} />
 
-      <section className="border-b border-line py-20 md:py-28">
+      <section className="section-frame">
         <Wrap>
           <Eyebrow>Outcome</Eyebrow>
-          <div className="mb-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="mb-12 grid grid-cols-1 gap-8 md:mb-16 md:grid-cols-3">
             {project.metrics.map((metric, i) => (
               <MetricCard key={metric.label} num={metric.num} label={metric.label} index={i} />
             ))}
@@ -422,7 +375,7 @@ export function CaseStudy({ project }: CaseStudyProps) {
       </section>
 
       {next && (
-        <section className="py-20 md:py-28">
+        <section className="section-frame section-frame--last">
           <Wrap>
             <Eyebrow>Next up</Eyebrow>
             <Link href={`/work/${next.slug}`} className="group block cursor-pointer">

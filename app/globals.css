@@ -102,17 +102,51 @@
   }
 }
 
-/* Default section rhythm */
+/*
+ * Spacing system — every section uses one of these, nothing ad hoc.
+ *   section:        96px mobile / 128px desktop, above and below
+ *   compact:        64px / 88px  (marquee, testimonial, case-study cover)
+ *   hero:           top padding clears the fixed header
+ *   section-head:   gap between a section's heading block and its content
+ */
 .section-frame {
   position: relative;
   z-index: 2;
-  padding: 90px 0;
+  padding-block: 96px;
   border-bottom: 1px solid var(--line);
 }
 
-@media (min-width: 761px) {
+.section-frame--compact {
+  padding-block: 64px;
+}
+
+.section-frame--hero {
+  padding-top: 128px;
+}
+
+.section-frame--last {
+  border-bottom: none;
+}
+
+.section-head {
+  margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
   .section-frame {
-    padding: 140px 0;
+    padding-block: 128px;
+  }
+
+  .section-frame--compact {
+    padding-block: 88px;
+  }
+
+  .section-frame--hero {
+    padding-top: 168px;
+  }
+
+  .section-head {
+    margin-bottom: 64px;
   }
 }
 
@@ -172,6 +206,15 @@
 /* Work canvas gradient */
 .work-canvas {
   background: linear-gradient(150deg, var(--surface) 0%, var(--bg-soft) 100%);
+}
+
+/* Hero lines: clip the slide-up animation without clipping descenders
+   (the "y" in "system") or the italic overhang. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.16em 0;
+  margin-bottom: -0.16em;
 }
 
 /* Portrait placeholder */
