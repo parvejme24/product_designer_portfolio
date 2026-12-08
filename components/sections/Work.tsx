@@ -8,15 +8,13 @@ export function Work() {
   return (
     <section id="work" className="section-frame">
       <Wrap>
-        <div className="mb-[70px] flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <Eyebrow>Frame 03 / Selected work</Eyebrow>
-            <Reveal>
-              <h2 className="font-display text-[clamp(32px,5vw,54px)] font-normal text-ink">
-                Case studies, not screenshots.
-              </h2>
-            </Reveal>
-          </div>
+        <div className="section-head">
+          <Eyebrow frame="work" />
+          <Reveal>
+            <h2 className="font-display text-[clamp(32px,5vw,54px)] font-normal text-ink">
+              Case studies, not screenshots.
+            </h2>
+          </Reveal>
         </div>
 
         {projects.map((item, index) => (

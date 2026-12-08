@@ -5,6 +5,7 @@ import { Inspector } from "@/components/ui/Inspector";
 import { Reveal } from "@/components/ui/Reveal";
 import { Wrap } from "@/components/layout/Wrap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { frameLabel } from "@/lib/data";
 
 const ease = [0.16, 0.84, 0.44, 1] as const;
 
@@ -17,9 +18,9 @@ export function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="section-frame relative flex min-h-screen flex-col justify-center pt-[110px] md:pt-[140px]">
+    <section className="section-frame section-frame--hero flex min-h-screen flex-col justify-center">
       <Wrap>
-        <div className="mb-10 flex items-start justify-between gap-10">
+        <div className="mb-10 flex items-start justify-between gap-10 md:mb-12">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -32,9 +33,9 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <h1 className="overflow-hidden font-display text-[clamp(48px,9vw,128px)] leading-[0.98] font-normal tracking-[-0.01em] text-ink">
+        <h1 className="font-display text-[clamp(48px,9vw,128px)] leading-[1] font-normal tracking-[-0.01em] text-ink">
           {heroLines.map((line, i) => (
-            <span key={i} className="block overflow-hidden">
+            <span key={i} className="hero-line">
               {reduceMotion ? (
                 <span className="inline-block">{line}</span>
               ) : (
@@ -51,7 +52,7 @@ export function Hero() {
           ))}
         </h1>
 
-        <div className="mt-14 flex flex-wrap items-end justify-between gap-5 border-t border-line pt-9 md:gap-10">
+        <div className="mt-12 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-8 md:mt-16 md:gap-10">
           <Reveal>
             <p className="max-w-[420px] text-[17px] leading-[1.5] text-ink-dim">
               I&apos;m Iris Calder — a product designer based in Lisbon who thinks in
@@ -64,15 +65,10 @@ export function Hero() {
             <br />
             LON 9.1393° W
             <br />
-            FRAME: 01 / HERO
+            {frameLabel("hero").toUpperCase()}
           </Reveal>
         </div>
       </Wrap>
-
-      <div className="absolute bottom-9 left-10 hidden items-center gap-2.5 font-mono text-[11px] tracking-[0.08em] text-ink-faint uppercase max-md:hidden">
-        <span className="h-[34px] w-px bg-gradient-to-b from-accent to-transparent" />
-        Scroll
-      </div>
     </section>
   );
 }

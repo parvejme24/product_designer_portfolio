@@ -21,7 +21,7 @@ function SkillItems({ prefix }: { prefix: string }) {
 
 export function SkillsMarquee() {
   return (
-    <section className="section-frame overflow-hidden !py-[90px]">
+    <section className="section-frame section-frame--compact overflow-hidden">
       <div className="marquee flex whitespace-nowrap">
         <div className="marquee-track flex items-center gap-11 pr-11">
           <SkillItems prefix="a" />
